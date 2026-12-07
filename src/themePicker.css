@@ -1,0 +1,15 @@
+.theme-picker {position:relative;flex-shrink:0;color:var(--ink);font:12px/1.35 var(--mono)}
+.intro-screen .intro-topbar {z-index:3}
+.theme-picker summary,.theme-options button {display:flex;align-items:center;min-height:44px;border:1px solid var(--control-line);border-radius:3px;background:var(--surface-header);color:inherit}
+.theme-picker summary {gap:7px;padding:8px 10px;list-style:none;cursor:pointer}
+.theme-picker summary::-webkit-details-marker {display:none}
+.theme-picker summary svg {color:var(--accent-text)}
+.theme-picker[open] summary {border-color:var(--accent-border)}
+.theme-options {position:absolute;z-index:15;inset-inline-end:0;top:calc(100% + 7px);min-width:155px;display:grid;gap:3px;padding:5px;background:var(--surface-raised);border:1px solid var(--control-line);border-radius:4px;box-shadow:0 12px 24px #0005}
+.theme-options button {width:100%;gap:9px;padding:7px 9px;border-color:transparent;background:transparent;text-align:left;white-space:nowrap}
+.theme-options button[aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent-border)}
+.theme-options button svg {margin-inline-start:auto;color:var(--accent-text)}
+.theme-swatch {width:9px;height:9px;border:1px solid var(--ink);border-radius:50%;flex:none}
+.theme-picker :is(summary,button):focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+@media(hover:hover) {.theme-picker summary:hover,.theme-options button:hover {background:var(--accent-soft);border-color:var(--accent-border)}}
+@media(forced-colors:active) {.theme-picker :is(summary,button):focus-visible {outline-color:Highlight}.theme-options button[aria-pressed=true] {border-color:Highlight}}

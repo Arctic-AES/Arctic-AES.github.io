@@ -1,0 +1,46 @@
+/* Parent covers retain the work grid; child previews unfold within reserved space. */
+.project-folder {position:relative;min-width:0;perspective:1100px;transform-style:preserve-3d;margin-top:0}
+.folder-cover {position:relative;z-index:5;transform-style:preserve-3d;transform-origin:45% 40%}
+.folder-cover>.project-card {width:100%;margin-top:0!important;display:block}
+.folder-toggle {position:relative;z-index:8;display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 0;background:transparent;color:#526279;font-size:11px;width:100%;text-align:left}
+.folder-toggle>svg:last-child {margin-left:auto;transition:transform .25s}
+.folder-open .folder-toggle>svg:last-child {transform:rotate(180deg)}
+.folder-toggle:focus-visible {outline-offset:2px;border-radius:2px}
+.folder-subprojects {position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.folder-child {position:absolute;top:0;height:132px;display:flex;align-items:center;gap:11px;padding:15px;text-align:left;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);box-shadow:0 7px 24px #10182014;transform-origin:50% 50%;transform-style:preserve-3d;min-width:0}
+.folder-child:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.folder-child>img {width:42px;height:52px;object-fit:cover;border:1px solid var(--line);border-radius:2px;flex-shrink:0}
+.folder-child-mark {display:grid;place-items:center;width:38px;height:45px;border:1px solid var(--line);border-radius:3px;flex-shrink:0;color:#71839b}
+.folder-child-copy {display:block;min-width:0;flex:1;overflow:hidden}
+.folder-child-kind {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:9px var(--mono);line-height:1.65;color:#526279;overflow-wrap:anywhere}
+.folder-child strong {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px;font-weight:450;line-height:1.45;letter-spacing:-.25px;margin-top:8px;overflow-wrap:anywhere}
+.folder-child>svg {align-self:flex-start;flex-shrink:0;opacity:.75}
+.theme-night .folder-toggle,.theme-night .folder-child-kind,.theme-night .folder-child-mark {color:#aabbd1}
+.theme-night .folder-child {background:#1b2b40;box-shadow:0 8px 26px #03081240}
+
+@media(max-width:480px) {
+  .folder-child {padding:12px;gap:8px}
+  .folder-child-mark,.folder-child>img {display:none}
+  .folder-child strong {font-size:13px}
+  .folder-child-kind {font-size:8px}
+  .folder-toggle {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce) {.folder-toggle>svg:last-child {transition:none}}
+
+/* List rows expose the hierarchy in normal flow; grid folders keep their layered interaction. */
+.work .project-grid.is-list .project-folder-list {perspective:none;transform-style:flat}
+.folder-list-parent {min-width:0}
+.folder-list-parent>.project-card {width:100%}
+.folder-list-children {margin:10px 0 0 20px;padding:0 0 0 18px;border-left:1px solid var(--control-line);min-width:0}
+.folder-list-heading {display:flex;align-items:center;gap:8px;min-height:36px;color:var(--muted);font:10px/1.7 var(--mono)}
+.folder-list-child {position:relative;display:flex;align-items:center;gap:14px;width:100%;min-width:0;min-height:88px;margin:8px 0 0;padding:16px;text-align:left;border:1px solid var(--line);border-radius:4px;background:var(--surface-raised);color:var(--ink)}
+.folder-list-child>img {width:58px;height:58px;object-fit:contain;border:1px solid var(--line);border-radius:3px;flex-shrink:0;background:var(--media-paper)}
+.folder-list-child>svg {flex-shrink:0;color:var(--muted)}
+.folder-list-child-copy {display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.folder-list-child .folder-child-kind {display:block;overflow:visible;line-clamp:none;-webkit-line-clamp:unset;white-space:normal}
+.folder-list-child strong {font-size:16px;line-height:1.5;font-weight:500;overflow-wrap:anywhere}
+.folder-list-summary {font-size:12px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.folder-list-child:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+@media(hover:hover) {.folder-list-child:hover {border-color:var(--accent-border)}}
+@media(max-width:600px) {.folder-list-children {margin-left:10px;padding-left:12px}.folder-list-child {padding:12px;gap:10px}.folder-list-child>img {width:42px;height:48px}.folder-list-child strong {font-size:14px}.folder-list-child .folder-child-kind {font-size:8px}}
+@media(forced-colors:active) {.folder-list-child {border-color:ButtonText}.folder-list-children {border-color:CanvasText}}

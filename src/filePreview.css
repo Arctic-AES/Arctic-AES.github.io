@@ -1,0 +1,24 @@
+.file-preview {margin:16px 0;border:1px solid var(--control-line);border-radius:5px;overflow:hidden;background:var(--surface-raised);color:var(--ink)}
+.file-preview-heading {display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:16px;border-bottom:1px solid var(--line)}
+.file-preview-heading>div {min-width:0}
+.file-preview-heading .eyebrow {color:var(--muted);font-size:9px}
+.file-preview-heading h5 {margin:7px 0 5px;font-size:15px;line-height:1.7;font-weight:500;overflow-wrap:anywhere}
+.file-preview-heading h5:focus {outline:none}
+.file-preview-heading h5:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.file-preview-heading p {font:10px/1.7 var(--mono);color:var(--muted);margin:0}
+.project-files .file-preview-heading>button {flex-shrink:0;min-height:44px;width:44px;padding:8px}
+.file-preview-message {padding:18px 16px;margin:0;font-size:12px;line-height:1.8;color:var(--muted)}
+.file-preview-image {padding:14px;background:var(--paper)}
+.file-preview-image img {display:block;width:auto;max-width:100%;max-height:440px;height:auto;object-fit:contain;margin:auto;outline:1px solid #0000001a;outline-offset:-1px}
+.theme-night .file-preview-image img {outline-color:#ffffff1a}
+.file-preview-format {padding:12px 16px;font:10px/1.8 var(--mono);color:var(--muted);border-bottom:1px solid var(--line)}
+.file-preview-format strong {display:block;margin-top:7px;font-size:11px;font-weight:500;color:var(--ink)}
+.file-preview-motion {padding:14px 16px;font-size:12px;line-height:1.8;color:var(--muted)}
+.file-preview-motion p {margin:0 0 10px}
+.file-preview-text {margin:0;padding:16px;max-height:400px;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);white-space:pre;tab-size:4;user-select:text;font:11px/1.85 var(--mono)}
+.file-preview-text code {font:inherit;color:inherit}
+.file-preview-footer {display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.project-files .file-preview-footer button {min-height:44px;font-size:11px}
+.project-files .files-file-actions button[aria-expanded=true] {border-color:var(--accent-border);background:var(--accent-soft)}
+@media(max-width:480px) {.file-preview-heading,.file-preview-footer,.file-preview-format {padding-inline:12px}.file-preview-text {padding:12px;font-size:10px}}
+@media(forced-colors:active) {.file-preview {border-color:ButtonText}.file-preview-text {background:Canvas;color:CanvasText}}

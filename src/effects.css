@@ -1,0 +1,25 @@
+/* Interaction light stays on control borders, within the active accent palette. */
+@property --halo-angle {syntax:'<angle>';initial-value:0deg;inherits:false}
+:is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter) {position:relative;isolation:isolate}
+:is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter):before {content:'';position:absolute;inset:-2px;padding:1px;border-radius:inherit;background:conic-gradient(from var(--halo-angle),transparent 0deg,transparent 245deg,var(--accent-halo) 280deg,var(--accent-halo-peak) 315deg,var(--accent-border) 340deg,transparent 360deg);pointer-events:none;opacity:0;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;transition:opacity .25s}
+@media (hover:hover) {
+:is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter):hover:not(:disabled):before {opacity:.9;animation:controlHalo 1.4s ease-out both}}
+:is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter):focus-visible:not(:disabled):before {opacity:.9;animation:controlHalo 1.4s ease-out both}
+@keyframes controlHalo {from{--halo-angle:0deg}to{--halo-angle:360deg}}
+.button,.intro-enter {box-shadow:inset 0 1px 0 #ffffff26,0 2px 5px #0c183012;transition:box-shadow .22s,background .2s,transform .2s}
+@media (hover:hover) {
+.button:hover,.intro-enter:hover {box-shadow:inset 0 1px 0 #ffffff40,0 5px 18px #2856ed20}}
+.button:focus-visible,.intro-enter:focus-visible {box-shadow:inset 0 1px 0 #ffffff40,0 5px 18px #2856ed20}
+.button:not(:disabled):active,.intro-enter:not(:disabled):active {box-shadow:inset 0 2px 5px #0c183025;transform:translateY(1px) scale(.96)}
+.card-image:after {content:'';position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#c4d5ff,#2856ed70,transparent);opacity:0;pointer-events:none;transition:opacity .3s}
+@media (hover:hover) {
+.project-card:hover .card-image:after {opacity:1}}
+.project-card:focus-visible .card-image:after {opacity:1}
+.extras-loading {padding:25px 35px;color:var(--muted);font-size:12px}
+.card-image,.featured-image {position:relative;isolation:isolate}
+.card-sheen {position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,30%),#dbe9ff24,transparent 58%),linear-gradient(var(--light-angle,120deg),transparent 32%,#d7e6ff12 49%,transparent 67%);transition:opacity .45s ease-out}
+:is(.project-card,.featured-composition)[data-lit=true] .card-sheen {opacity:1}
+.project-card:focus-visible .card-sheen,.featured-composition:focus-within .card-sheen {opacity:.6}
+.intro-portfolio-entry {position:relative}
+@media(prefers-reduced-motion:reduce) {*,*:before,*:after {scroll-behavior:auto!important} @media (hover:hover) { :is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter):hover:before {animation:none}} :is(.button,.project-scope button,.project-visual-switch button,.journey-views button,.intro-enter):focus-visible:before {animation:none}.button:not(:disabled):active,.intro-enter:not(:disabled):active {transform:none}}
+@media(forced-colors:active) {.button:before,.intro-enter:before,.card-image:after,.card-sheen {display:none}}

@@ -1,0 +1,14 @@
+.project-cover {position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;background:var(--line);overflow:hidden}
+.project-cover-tile {position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--media-paper)}
+.project-cover-tile:first-child {grid-row:1 / -1}
+.project-cover-tile img {display:block;width:100%;height:100%;transition:transform .5s ease,opacity .45s ease-out}
+.cover-count-1 {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0}
+.cover-count-2 {grid-template-rows:minmax(0,1fr)}
+/* Uniform frames reserve image height for collages, single images, and empty slots alike. */
+.work .project-grid:not(.is-list) {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.work .project-grid:not(.is-list)>.project-card {display:flex;flex-direction:column}
+.work .project-grid:not(.is-list) .card-image {aspect-ratio:1.45;flex-shrink:0}
+.work .project-grid:not(.is-list) .card-image>:is(.project-cover,.project-art,img) {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+@media(max-width:480px) {.work .project-grid:not(.is-list) {grid-template-columns:minmax(0,1fr)}}
+@media(hover:hover) {:is(.project-card,.featured-project):hover .project-cover-tile img {transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce) {.project-cover-tile img {transition:none;transform:none!important}}

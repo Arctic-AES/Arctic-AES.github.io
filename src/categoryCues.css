@@ -1,0 +1,19 @@
+.theme-day {--category-other:#465a73;--category-software:#345fbd;--category-propulsion:#a14c25;--category-avionics:#28716d;--category-robotics:#8054a5;--category-aerodynamics:#216f91;--category-structures:#8b583c;--category-thermal:#a04d72;--category-vibrations:#66701b;--category-mechanisms:#726090}
+.theme-night {--category-other:#aebed4;--category-software:#9cbfff;--category-propulsion:#f0ad81;--category-avionics:#85d5c7;--category-robotics:#c7abec;--category-aerodynamics:#8bcce8;--category-structures:#d3b39a;--category-thermal:#e8a6c6;--category-vibrations:#cfda80;--category-mechanisms:#c3b9e0}
+.theme-day {--category-fluid-systems:#21685c;--category-cfd:#4b54a5}
+.theme-night {--category-fluid-systems:#79d7b1;--category-cfd:#afacf2}
+.category-surface:not(.graph-node):not(.folder-child) {position:relative}
+.category-surface:before {content:'';position:absolute;left:0;right:0;top:0;height:2px;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,var(--category-color,transparent),var(--category-secondary,var(--category-color,transparent)));opacity:.68;box-shadow:0 2px 12px color-mix(in srgb,var(--category-color,transparent) 16%,transparent)}
+.category-labels {display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px 12px;max-width:100%;vertical-align:middle}
+.category-label {display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere;color:var(--muted);font:10px/1.6 var(--mono)}
+.category-dot {display:inline-block;width:5px;height:5px;flex:0 0 5px;background:var(--category-color,var(--category-other));border-radius:50%}
+.category-labels.is-compact {display:flex;flex-wrap:nowrap;margin-top:5px;gap:8px}
+.category-labels.is-compact .category-label {font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.category-labels.is-compact .category-dot {margin-right:6px;vertical-align:middle}
+.category-more {font:9px/1.6 var(--mono);color:var(--muted);flex-shrink:0}
+.journey-type-header {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:7px}
+.journey-type-header>.eyebrow {font-size:9px;color:var(--muted)}
+.connection-selection>.category-labels {margin:10px 0 0}
+.connection-parent {font-size:12px;color:var(--muted);margin:8px 0;line-height:1.7}
+.folder-child.category-surface:before {left:12px;right:12px}
+@media(forced-colors:active) {.category-surface:before {display:none}.category-dot {background:CanvasText}}

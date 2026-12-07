@@ -1,0 +1,4 @@
+node_modules
+dist/
+.env*
+/public/projects/lunar-rover/lunar-rover-wheel-assembly.glb

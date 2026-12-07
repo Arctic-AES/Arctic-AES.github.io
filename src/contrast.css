@@ -1,0 +1,31 @@
+/* Strong reading contrast; background detail keeps its own quiet tone. */
+.theme-night {color:var(--ink);background:var(--paper)}
+.theme-night main {background:var(--paper)}
+.theme-night header,.theme-night header.scene-header,.intro-screen.theme-night {background:#080f1b;color:var(--ink)}
+.theme-night .hero.hero-live {background:#080f1b}
+.theme-night .hero-live:after {background:linear-gradient(90deg,#080f1b80,transparent 68%)}
+.theme-night .intro-reading-shade {background:linear-gradient(90deg,#080f1b8c,transparent 78%)}
+.theme-night .about-section {background:#111f32}
+.theme-night .portrait-panel,.theme-night .project-art,.theme-night .folder-child {background:#172941}
+.theme-night .hero-live .featured-image {background:#14243a;border-color:#526b8d}
+.theme-night :is(.card-caption p,.section-heading>p,.about-copy>p,.skills-placeholder>p,.profile-fields>div>span:last-child,.project-period,.project-connection,.folder-toggle,.folder-child-kind,.intro-description,.intro-kicker,.intro-label,.hero-copy>div>p,.featured-caption .eyebrow,.featured-caption .project-period,.featured-caption p,.contact-placeholder,.socials>span) {color:var(--secondary-ink)}
+.theme-night :is(.project-facts dd,.process-panel p,.experience-description p,.connection-selection p,.journey-detail p) {color:var(--secondary-ink)}
+.theme-night .intro-greeting,.theme-night .featured-caption {color:var(--ink)}
+.theme-day {color:var(--ink);background:var(--paper)}
+.theme-day main {background:var(--paper)}
+.theme-day .hero.hero-live,.intro-screen.theme-day {background:#eaf0f7}
+.theme-day header.scene-header {background:#f5f8fc;color:var(--ink)}
+.theme-day .hero-live:after {background:linear-gradient(90deg,#f5f8fc99,transparent 68%)}
+.theme-day .intro-reading-shade {background:linear-gradient(90deg,#f5f8fc88,transparent 78%)}
+.theme-day :is(.card-caption p,.section-heading>p,.about-copy>p,.skills-placeholder>p,.project-period,.project-connection,.folder-toggle,.folder-child-kind,.intro-description,.intro-kicker,.intro-label,.hero-copy>div>p,.featured-caption .eyebrow,.featured-caption .project-period,.featured-caption p,.contact-placeholder,.socials>span) {color:var(--secondary-ink)}
+.theme-day :is(.project-facts dd,.process-panel p,.experience-description p,.connection-selection p,.journey-detail p) {color:var(--secondary-ink)}
+.theme-day .hero-live .featured-image {background:#f5f8fc;border-color:#71829b}
+:is(.portfolio-shell,.intro-screen) :is(button,a,select,input):focus-visible {outline-color:var(--focus)}
+:is(.theme-night,.theme-day) :is(.project-scope button[aria-pressed=true],.journey-views button[aria-pressed=true],.project-visual-switch button[aria-pressed=true],.project-sort select) {border-color:var(--control-line)}
+.theme-night .filters button.chosen {color:#b6cdff}
+.theme-night .project-scope button[aria-pressed=true],.theme-night .journey-views button[aria-pressed=true] {background:#1d3555;color:#f1f5fb}
+.theme-day .project-scope button[aria-pressed=true],.theme-day .journey-views button[aria-pressed=true] {background:#dce6fb;color:#183c93}
+:is(.theme-night,.theme-day) .button.primary {background:#2856ed;color:#fff}
+@media (hover:hover) {
+:is(.theme-night,.theme-day) .button.primary:hover {background:#2149cd}}
+@media(forced-colors:active) {:is(.theme-night,.theme-day) :is(button,a,select,input):focus-visible {outline-color:Highlight}}

@@ -1,0 +1,3 @@
+.optimized-image {opacity:0;transition:opacity .45s ease-out}
+.optimized-image[data-ready="true"] {opacity:1}
+@media(prefers-reduced-motion:reduce) {.optimized-image {transition:none}}

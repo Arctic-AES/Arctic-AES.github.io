@@ -1,0 +1,96 @@
+.connection-graph {--graph-other:var(--category-other);--graph-software:var(--category-software);--graph-propulsion:var(--category-propulsion);--graph-avionics:var(--category-avionics);--graph-robotics:var(--category-robotics);--graph-aerodynamics:var(--category-aerodynamics);--graph-structures:var(--category-structures);--graph-thermal:var(--category-thermal);--graph-vibrations:var(--category-vibrations);--graph-mechanisms:var(--category-mechanisms);--graph-main-link:#465a73}
+.theme-night .connection-graph {--graph-other:var(--category-other);--graph-software:var(--category-software);--graph-propulsion:var(--category-propulsion);--graph-avionics:var(--category-avionics);--graph-robotics:var(--category-robotics);--graph-aerodynamics:var(--category-aerodynamics);--graph-structures:var(--category-structures);--graph-thermal:var(--category-thermal);--graph-vibrations:var(--category-vibrations);--graph-mechanisms:var(--category-mechanisms);--graph-main-link:#f1f5fb}
+.graph-instructions {font-size:11px;line-height:1.8;color:var(--muted);margin:7px 0 0;max-width:85ch}
+.graph-controls {display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+.graph-controls button,.graph-camera-controls button,.graph-zoom-rail button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;background:var(--surface-raised);color:var(--ink);border:1px solid var(--control-line);border-radius:4px;font-size:11px;line-height:1.5}
+.graph-controls button:disabled {opacity:.55;cursor:default}
+.graph-controls button[aria-pressed=true] {border-color:var(--accent-border);background:var(--accent-soft)}
+.graph-viewport {height:560px;min-height:420px;position:relative;overflow:hidden;isolation:isolate;touch-action:none;border:1px solid var(--control-line);border-radius:5px;background:var(--paper);cursor:grab;user-select:none}
+.graph-viewport:active {cursor:grabbing}
+.graph-viewport:focus-visible,.connection-graph button:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.graph-viewport:focus-visible {outline-offset:-4px}
+.graph-coordinate-grid {position:absolute;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(var(--control-line) .8px,transparent .8px);background-size:28px 28px;mask-image:radial-gradient(ellipse at center,#000,transparent 90%)}
+.graph-world {position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;transform-origin:0 0;pointer-events:none}
+.graph-links {position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.graph-link {fill:none;stroke:var(--graph-other);stroke-width:2;opacity:.8}
+.graph-link.is-active {stroke-width:3;opacity:1}
+.graph-link.relation-subproject {stroke:var(--graph-edge,var(--graph-other))}
+.graph-link.relation-continuation {stroke:var(--graph-main-link);stroke-dasharray:12 6;stroke-width:2.5}
+.graph-link.relation-inspiration {stroke:var(--graph-main-link);stroke-dasharray:2 6;stroke-width:2.5}
+.graph-link.relation-milestone {stroke:var(--graph-other);stroke-dasharray:5 5}
+.discipline-software {--graph-edge:var(--graph-software)}
+.discipline-propulsion {--graph-edge:var(--graph-propulsion)}
+.discipline-avionics {--graph-edge:var(--graph-avionics)}
+.discipline-robotics {--graph-edge:var(--graph-robotics)}
+.discipline-aerodynamics {--graph-edge:var(--graph-aerodynamics)}
+.discipline-structures {--graph-edge:var(--graph-structures)}
+.discipline-thermal {--graph-edge:var(--graph-thermal)}
+.discipline-vibrations {--graph-edge:var(--graph-vibrations)}
+.discipline-mechanisms {--graph-edge:var(--graph-mechanisms)}
+.discipline-fluid-systems {--graph-edge:var(--category-fluid-systems)}
+.discipline-cfd {--graph-edge:var(--category-cfd)}
+.graph-node {position:absolute;left:0;top:0;width:220px;height:156px;display:flex;flex-direction:column;padding:14px;text-align:left;background:var(--surface-raised);color:var(--ink);border:1px solid var(--control-line);border-radius:6px;box-shadow:0 3px 8px #0000000a,0 14px 30px #0000000a;pointer-events:auto;touch-action:none;cursor:grab;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.graph-node:active {cursor:grabbing}
+.graph-node-milestone {border-style:dashed}
+.graph-node.is-selected {border:2px solid var(--accent-border);padding:13px;background:var(--accent-soft)}
+.graph-node .eyebrow {display:flex;align-items:center;justify-content:space-between;font-size:8px;line-height:1.5;color:var(--muted)}
+.graph-node strong {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:450;line-height:1.5;margin:9px 0 6px;overflow-wrap:anywhere}
+.graph-node-date {margin-top:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:10px;line-height:1.5;color:var(--muted)}
+.graph-camera-controls {position:absolute;z-index:2;left:12px;bottom:12px;display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px);cursor:default}
+.graph-camera-controls button {padding:8px;width:44px;height:44px;min-height:44px;box-shadow:0 2px 8px #0000000a}
+.graph-pan-controls {display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);background:var(--paper);border-radius:5px}
+.graph-empty {position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;font-size:13px;color:var(--muted);pointer-events:none}
+.graph-instructions {margin:12px 0}
+.graph-legend {display:flex;gap:12px 22px;flex-wrap:wrap;list-style:none;margin:18px 0;padding:0}
+.graph-legend li {display:flex;align-items:center;gap:9px;font-size:11px;line-height:1.7;color:var(--muted)}
+.graph-legend-line {display:block;width:28px;flex-shrink:0;border-top:2px solid var(--graph-edge,var(--graph-other))}
+.graph-legend-line.relation-continuation {border-top:2px dashed var(--graph-main-link)}
+.graph-legend-line.relation-inspiration {border-top:2px dotted var(--graph-main-link)}
+.graph-legend-line.relation-milestone {border-top:2px dashed var(--graph-other)}
+.graph-selected-links {list-style:none;padding:0;margin:18px 0}
+.graph-selected-links li {display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--ink)}
+.graph-selected-links li>span:first-child {color:var(--muted);font-size:10px}
+.connection-graph .connection-selection {overflow-wrap:anywhere}
+@media(hover:hover) {.graph-node:hover {border-color:var(--accent-border)}.graph-controls button:hover:not(:disabled),.graph-camera-controls button:hover,.graph-zoom-rail button:hover {background:var(--accent-soft);border-color:var(--accent-border)}}
+@media(max-width:600px) {.graph-viewport {height:500px}.graph-controls button {font-size:10px;padding-inline:10px}.graph-camera-controls {left:8px;bottom:8px;gap:5px;max-width:calc(100% - 16px)}.graph-camera-controls button {width:44px;height:44px}.graph-pan-controls {gap:1px;padding:3px}}
+@media(prefers-reduced-motion:reduce) {.graph-node {transition:none}}
+@media(forced-colors:active) {.graph-node {box-shadow:none;border-color:ButtonText}.graph-node.is-selected {border-color:Highlight}.graph-link {stroke:CanvasText}.graph-legend-line {border-color:CanvasText}.graph-coordinate-grid {display:none}}
+
+.connection-graph {padding-top:20px}
+.graph-zoom-rail {position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;width:52px;padding:4px 3px 9px;border:1px solid var(--control-line);border-radius:6px;background:var(--surface-raised);cursor:default;box-shadow:0 3px 12px #00000012}
+.graph-zoom-rail button {width:44px;height:44px;min-height:44px;padding:8px;border-color:transparent;background:transparent}
+.graph-zoom-slider {display:grid;place-items:center;width:44px;height:150px;cursor:ns-resize}
+.graph-zoom-slider input {writing-mode:vertical-lr;direction:rtl;appearance:auto;width:44px;height:140px;padding:0;margin:0;accent-color:var(--accent-border);cursor:ns-resize}
+.graph-zoom-slider input:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+.graph-zoom-value {font:10px/1.8 var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);text-align:center;padding-top:5px}
+@media(max-width:600px) {.graph-zoom-rail {right:8px}.graph-zoom-slider {height:130px}.graph-zoom-slider input {height:120px}}
+@media(forced-colors:active) {.graph-zoom-rail {border-color:ButtonText;box-shadow:none}.graph-zoom-slider input {accent-color:Highlight}}
+
+/* Exploration tools preserve topology; quiet nodes stay readable and selectable. */
+.graph-node.is-context-dimmed {background:var(--paper);border-color:var(--line);box-shadow:none}
+.graph-node.is-context-dimmed strong {color:var(--muted)}
+.graph-node.is-context-dimmed:before {opacity:.18;box-shadow:none}
+.graph-link.is-context-dimmed {opacity:.16}
+.graph-focus-note {margin:12px 0;font:11px/1.8 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.graph-finder {margin:18px 0 12px}
+.graph-finder-form {display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.graph-finder-label {display:flex;flex-direction:column;gap:7px;flex:1;min-width:170px;font-size:11px;line-height:1.6;color:var(--muted)}
+.graph-finder-input {position:relative;display:block}
+.graph-finder-input>svg {position:absolute;left:12px;top:15px;pointer-events:none;color:var(--muted)}
+.graph-finder-input input {display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:10px 12px 10px 36px;border:1px solid var(--control-line);border-radius:4px;background:var(--surface-raised);color:var(--ink);font:12px/1.7 var(--mono)}
+.graph-finder-form>button {min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid var(--control-line);border-radius:4px;background:var(--surface-raised);color:var(--ink);font-size:11px}
+.graph-finder-form>button:disabled {opacity:.5;cursor:default}
+.graph-finder-input input:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.graph-finder-count,.graph-finder-empty {margin:10px 0;font-size:11px;line-height:1.8;color:var(--muted)}
+.graph-finder-results {list-style:none;margin:10px 0 0;padding:4px;max-height:240px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.graph-finder-results li+li {border-top:1px solid var(--line)}
+.graph-finder-results button {display:grid;gap:5px;min-height:58px;width:100%;padding:12px;text-align:left;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--ink)}
+.graph-finder-results button strong {font-size:12px;font-weight:450;line-height:1.7;overflow-wrap:anywhere}
+.graph-finder-results button>.eyebrow,.graph-finder-results button>span:last-child {font:9px/1.8 var(--mono);color:var(--muted)}
+.connection-graph.is-expanded .graph-viewport {height:max(660px,78svh)}
+.connection-graph:fullscreen {box-sizing:border-box;width:100%;max-width:none;height:100%;overflow:auto;overscroll-behavior:contain;padding:20px 24px;background:var(--paper);color:var(--ink)}
+.connection-graph:fullscreen .graph-viewport {height:min(78svh,980px);min-height:300px}
+.connection-graph:fullscreen::backdrop {background:var(--paper)}
+@media(hover:hover) {.graph-finder-results button:hover,.graph-finder-form>button:hover:not(:disabled) {background:var(--accent-soft);border-color:var(--accent-border)}}
+@media(max-width:600px) {.connection-graph:fullscreen {padding:12px}.connection-graph:fullscreen .graph-viewport {height:65svh;min-height:280px}.graph-finder-label {flex-basis:100%}}
+@media(forced-colors:active) {.graph-link.is-context-dimmed {opacity:.5}.graph-node.is-context-dimmed {border-color:CanvasText}.graph-node.is-context-dimmed strong {color:CanvasText}}

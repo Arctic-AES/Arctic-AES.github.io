@@ -1,0 +1,67 @@
+/* Personal entry page. Reading boxes remain open around italic glyphs. */
+.intro-gate-shell {min-height:100svh;background:#101b2b}
+.intro-screen {position:relative;isolation:isolate;overflow:hidden;min-height:100svh;background:#0b1320;color:#edf3fb;display:flex;flex-direction:column}
+.intro-screen .live-backdrop {position:absolute;inset:0;z-index:0;pointer-events:none}
+.intro-screen .live-backdrop>canvas {opacity:.43;mask-image:linear-gradient(transparent 8%,#000 38%,#000 77%,transparent)}
+.intro-reading-shade {position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#0b132054,transparent 70%)}
+.intro-topbar,.intro-main {position:relative;z-index:2}
+.intro-topbar {width:100%;max-width:1440px;margin-inline:auto;display:flex;align-items:center;gap:35px;padding:27px 48px;border-bottom:1px solid #c0cde01c;min-height:86px}
+.intro-brand {font-size:20px;letter-spacing:-.04em;font-weight:750}
+.intro-nav {position:static;display:flex!important;align-items:center;flex-direction:row;gap:30px;margin-left:auto;background:none!important;border:0;padding:0}
+.intro-nav a {font-size:12px;min-height:44px;display:flex;align-items:center;padding:8px 0;color:inherit}
+.intro-nav a:after {background:#a8bfe8}
+.intro-main {background:transparent!important;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1320px;margin-inline:auto;padding:90px 64px 110px;overflow:visible}
+.intro-personal-grid {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:70px;align-items:end}
+.intro-personal-heading {min-width:0}
+.intro-kicker {font:400 .6875rem/1.7 var(--mono,'IBM Plex Mono',monospace);letter-spacing:.045em;color:#aebfd7;margin:0 0 35px}
+.intro-title {font-size:clamp(90px,11.5vw,164px);font-weight:450;line-height:1.15;letter-spacing:-.055em;margin:0;overflow:visible}
+.intro-greeting {display:block;font-size:.39em;line-height:1.3;letter-spacing:-.04em;margin-bottom:.06em;color:#edf3fb}
+.intro-name {display:block;font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.2;letter-spacing:-.06em;overflow-wrap:anywhere;padding:.08em .14em .23em;margin:0 -.14em -.23em;background:linear-gradient(110deg,#f3f7ff 10%,#d5e1fa 60%,#a9c0ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro-personal-details {min-width:0;padding:0 0 12px 30px;border-left:1px solid #c0cde029}
+.intro-role {font-size:clamp(22px,2.1vw,29px);font-weight:450;line-height:1.35;letter-spacing:-.025em;margin:0 0 20px;max-width:19ch;text-wrap:balance;overflow-wrap:anywhere}
+.intro-description {text-wrap:pretty;font-size:.9375rem;line-height:1.8;color:#c0cee0;max-width:43ch;margin:0 0 27px;overflow-wrap:anywhere}
+.intro-actions {display:flex;align-items:center;gap:19px;flex-wrap:wrap}
+.intro-enter {display:inline-flex;align-items:center;justify-content:space-between;gap:25px;background:#2856ed;color:#fff;font-size:.8125rem;padding:17px 21px;min-height:51px;border-radius:2px;transition:background .2s}
+@media (hover:hover) {
+.intro-enter:hover {background:#2149cd}}
+.intro-work-link {display:inline-flex;align-items:center;gap:10px;font-size:.75rem;min-height:44px;color:#e5edf9}
+.intro-screen.theme-day {background:#e1e9f2;color:#1c2b41}
+.theme-day .intro-reading-shade {background:linear-gradient(180deg,#e8eff670,transparent 70%)}
+.theme-day .intro-topbar,.theme-day .intro-personal-details {border-color:#5a71852b}
+.theme-day .intro-kicker,.theme-day .intro-description {color:#52657e}
+.theme-day .intro-greeting {color:#1c2b41}
+.theme-day .intro-name {background-image:linear-gradient(110deg,#1c2b41 12%,#2b3b53 57%,#3559b8)}
+.theme-day .intro-work-link {color:#263c5c}
+.intro-portfolio-entry {min-height:100svh}
+@media(max-width:1100px) {
+  .intro-personal-grid {gap:40px}
+  .intro-main {padding-inline:40px}
+  .intro-title {font-size:clamp(80px,11.4vw,130px)}
+  .intro-personal-details {padding-left:25px}
+}
+@media(max-width:760px) {
+  .intro-topbar {padding:18px 23px;gap:20px;min-height:70px}
+  .intro-brand {font-size:18px}
+  .intro-nav {gap:18px}
+  .intro-nav a {font-size:11px}
+  .intro-main {padding:65px 30px 80px}
+  .intro-personal-grid {grid-template-columns:minmax(0,1fr);gap:45px}
+  .intro-title {font-size:clamp(85px,17vw,125px)}
+  .intro-kicker {margin-bottom:25px}
+  .intro-personal-details {padding:25px 0 0;border-left:0;border-top:1px solid #c0cde029;max-width:480px}
+  .intro-role {font-size:24px;max-width:24ch}
+  .intro-description {font-size:.875rem;max-width:45ch}
+}
+@media(max-width:480px) {
+  .intro-topbar {gap:15px;flex-wrap:wrap;padding-top:15px;padding-bottom:10px}
+  .intro-brand {flex:1}
+  .intro-nav {order:3;flex:0 0 100%;margin-left:0;gap:25px}
+  .intro-nav a {min-height:36px;font-size:11px}
+  .intro-main {padding:45px 23px 65px}
+  .intro-title {font-size:clamp(68px,18vw,86px)}
+  .intro-personal-grid {gap:35px}
+  .intro-role {font-size:22px}
+  .intro-actions {gap:14px}
+  .intro-enter {font-size:.75rem;padding:15px 17px;gap:25px}
+}
+@media(forced-colors:active) {.intro-name {background:none;color:CanvasText;-webkit-text-fill-color:currentColor}.intro-enter {border:1px solid ButtonText}}

@@ -1,0 +1,6 @@
+.academic-profile {margin:0 0 24px;padding:2px 0 2px 16px;border-left:2px solid var(--control-line);max-width:100%}
+.academic-profile .academic-institution {margin:0 0 5px;font-size:17px;font-weight:500;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.academic-profile .academic-program {margin:0;font-size:14px;line-height:1.8;color:var(--secondary-ink);overflow-wrap:anywhere;text-wrap:pretty}
+.academic-facts {display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:12px;line-height:1.8;color:var(--secondary-ink)}
+.academic-facts strong {font-weight:500;color:var(--ink)}
+@media(max-width:480px) {.academic-profile {padding-left:13px}.academic-profile .academic-institution {font-size:16px}.academic-profile .academic-program {font-size:13px}}

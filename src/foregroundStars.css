@@ -1,0 +1,20 @@
+/* A sparse foreground at the scene edges; it never captures input or adds text. */
+.foreground-stars {position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;user-select:none;color:#b8ccf4}
+.foreground-star {position:absolute;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.18}
+.foreground-star:before,.foreground-star:after {content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(transparent,currentColor,transparent)}
+.foreground-star:before {width:1px;height:11px}
+.foreground-star:after {width:11px;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.foreground-meteor {position:absolute;width:70px;height:1px;opacity:0;transform:rotate(-34deg);background:linear-gradient(90deg,currentColor,transparent);transform-origin:left center}
+.meteor-one {left:78%;top:72%;--meteor-duration:23s;--meteor-delay:-8s}
+.meteor-two {left:12%;top:88%;--meteor-duration:31s;--meteor-delay:-19s}
+.theme-day .foreground-stars {color:#5777b0}
+.foreground-stars[data-running=false] * {animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference) {
+  .foreground-star {animation:foregroundPulse var(--star-duration) ease-in-out var(--star-delay) infinite}
+  .foreground-meteor {animation:foregroundFall var(--meteor-duration) linear var(--meteor-delay) infinite}
+}
+@keyframes foregroundPulse {0%,100%{opacity:.1;transform:scale(.7)}50%{opacity:.4;transform:scale(1)}}
+@keyframes foregroundFall {0%,74%{opacity:0;transform:translate(0,0) rotate(-34deg) scaleX(.45)}76%{opacity:.28}83%,100%{opacity:0;transform:translate(-118px,80px) rotate(-34deg) scaleX(1)}}
+@media(max-width:760px) {.foreground-star:nth-child(n+5),.meteor-two {display:none}.meteor-one {left:78%;top:94%;width:45px}}
+@media(prefers-reduced-motion:reduce) {.foreground-meteor {display:none}.foreground-star {opacity:.15}}
+@media(forced-colors:active) {.foreground-stars {display:none}}

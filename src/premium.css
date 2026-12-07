@@ -1,0 +1,73 @@
+.intro-enter,.portfolio-shell .button.primary {background:var(--accent-solid);color:var(--accent-ink);border:1px solid var(--accent-border);box-shadow:0 1px 1px #00000012,0 5px 14px #00000012;transition:background-color .15s ease-out,box-shadow .15s ease-out,transform .15s ease-out}
+.portfolio-shell :is(.filters button.chosen,.project-scope button[aria-pressed=true],.journey-views button[aria-pressed=true],.project-visual-switch button[aria-pressed=true]) {background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-border)}
+.portfolio-shell .filters .filter-underline {background:var(--accent-solid)}
+.portfolio-shell .section-no {color:var(--accent-text)}
+.portfolio-shell .journey-map-lines path.link-active {stroke:var(--accent-border)}
+.portfolio-shell :is(.role-expanded .experience-node,.role-current .experience-node) {background:var(--accent-solid);border-color:var(--accent-border)}
+.portfolio-shell .project-card {border:1px solid transparent}
+.portfolio-shell :is(.card-image>img,.featured-image>img,.dialog-project-image) {outline:1px solid #0000001a;outline-offset:-1px}
+.theme-night :is(.card-image>img,.featured-image>img,.dialog-project-image) {outline-color:#ffffff1a}
+.portfolio-shell .experience-group {border:1px solid transparent;box-shadow:0 1px 2px #0000000a,0 8px 26px #00000012}
+.theme-night .experience-group {box-shadow:0 1px 2px #00000020,0 8px 26px #00000026}
+.portfolio-shell .experience-group:focus-within {border-color:var(--accent-border)}
+.portfolio-shell .journey-event-body {transition:background-color .15s ease-out,border-color .15s ease-out}
+.portfolio-shell .journey-date>span {transition:background-color .15s ease-out,border-color .15s ease-out}
+.portfolio-shell .project-scope button,.portfolio-shell .journey-views button,.portfolio-shell .process-tabs button {transition:background-color .15s ease-out,color .15s ease-out}
+.portfolio-shell .project-dialog {overscroll-behavior:contain}
+svg.lucide {stroke-width:1.5}
+:is(.button,.intro-enter) svg.lucide {stroke-width:1.75}
+#resume .resume-icon {color:var(--section-accent);background:#f5f9e7;box-shadow:3px 3px 0 #c7d2b5}
+#resume .button,#certifications :is(.section-no,.certification-row>svg,.certification-row .text-button) {color:var(--section-accent)}
+#learning .learning-panel {border-top-color:var(--accent-border)}
+@media(hover:hover) {
+  .intro-enter:hover,.portfolio-shell .button.primary:hover {background:var(--accent-hover);color:var(--accent-ink)}
+  .portfolio-shell .journey-event:hover .journey-event-body {border-color:var(--accent-border)}
+  .portfolio-shell .journey-event:hover .journey-date>span {background:var(--accent-solid);border-color:var(--accent-border)}
+}
+@media(hover:none) {
+  .intro-enter:hover,.portfolio-shell .button.primary:hover {background:var(--accent-solid);color:var(--accent-ink);transform:none}
+  .portfolio-shell .project-card:hover .project-open {background:transparent}
+  .portfolio-shell .project-card:hover .art-symbol {transform:none}
+}
+@media(max-width:600px) {.header-tools {gap:6px}.portfolio-shell .brand {font-size:18px}}
+@media(prefers-reduced-motion:reduce) {.intro-enter:active,.portfolio-shell .button:active {transform:none}}
+@media(forced-colors:active) {.portfolio-shell .experience-group {border-color:CanvasText}.intro-enter,.portfolio-shell .button.primary {background:ButtonFace;color:ButtonText;border-color:ButtonText}.portfolio-shell .project-card {border-color:CanvasText}}
+
+.portfolio-shell .experience-group {background:var(--surface-raised)}
+.portfolio-shell header {background:var(--surface-header)}
+#about .portrait-panel {position:relative;isolation:isolate;background:var(--artwork-bg);border-color:#6e879f;overflow:hidden}
+#about .portrait-panel .portrait-outline {position:relative;z-index:1;color:var(--on-artwork);border-color:#b9cbdc80}
+
+/* Personal identity keeps full names readable beside navigation tools. */
+.portfolio-shell .brand,.intro-screen .brand {font-size:17px;letter-spacing:-.035em}
+.brand-identity {line-height:1.4;white-space:nowrap}
+.brand-portfolio {font-weight:450}
+.intro-name {font-size:clamp(58px,8.6vw,120px);overflow-wrap:normal;word-break:normal}
+.about-copy h2 em {overflow-wrap:normal}
+@media(max-width:1180px) and (min-width:981px) {.portfolio-shell header {padding-inline:30px}.portfolio-shell header nav {gap:20px}.header-tools {gap:18px}}
+@media(max-width:850px) {.intro-topbar {flex-wrap:wrap;gap:14px}.intro-nav {order:3;flex-basis:100%;margin-left:0}}
+@media(max-width:760px) {.intro-name {font-size:clamp(52px,12vw,86px)}}
+@media(max-width:600px) {
+  .portfolio-shell header {padding-inline:16px}
+  .portfolio-shell .brand,.intro-screen .brand {font-size:14px;gap:6px;min-width:0}
+  .brand-portfolio {display:block;font-size:11px;letter-spacing:.01em}
+  .brand-mark {width:23px;height:23px;flex-shrink:0}
+  .header-tools {gap:3px}
+  .portfolio-shell .menu-button {width:36px}
+  .intro-name {font-size:clamp(48px,12vw,72px)}
+  .about-copy h2 {font-size:clamp(36px,10vw,47px)}
+}
+
+.project-method-tags {display:flex;flex-wrap:wrap;gap:8px;margin:0 35px 20px}
+.project-method-tags span {display:inline-flex;align-items:center;max-width:100%;min-height:32px;padding:5px 10px;border:1px solid var(--control-line);border-radius:4px;font:10px/1.6 var(--mono);color:var(--ink);background:var(--accent-soft);overflow-wrap:anywhere}
+@media(max-width:760px) {.project-method-tags {margin-inline:25px}}
+
+.hero-about-link {display:inline-flex;align-items:center;gap:14px;font-size:22px;line-height:1.5;color:var(--ink);margin:0 0 20px;text-decoration:none}
+.hero-about-link svg {color:var(--accent-text);transition:transform .25s}
+@media(hover:hover) {.hero-about-link:hover svg {transform:translateY(3px)}}
+.hero-about-link:focus-visible {outline:2px solid var(--accent-text);outline-offset:6px}
+.about-bio {margin:0 0 28px;max-width:50ch}
+.about-bio p {margin:0;font-size:16px;line-height:1.85;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.about-bio .about-bio-placeholder {color:var(--muted);padding-block:16px;border-block:1px solid var(--line)}
+@media(max-width:480px) {.hero-about-link {font-size:20px}}
+@media(prefers-reduced-motion:reduce) {.hero-about-link svg {transition:none}.hero-about-link:hover svg {transform:none}}

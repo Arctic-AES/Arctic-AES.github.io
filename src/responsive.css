@@ -1,0 +1,101 @@
+/* Viewport and safe-area ownership lives here, after the visual styles. */
+:root {
+  --viewport-paper:#080f1b;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --page-gutter:clamp(16px,4.5vw,64px);
+  --header-row-height:86px;
+  --header-height:calc(var(--header-row-height) + var(--safe-top));
+  background:var(--viewport-paper);
+  scrollbar-gutter:stable;
+}
+html,body {margin:0;min-width:0;min-height:100%;background:var(--viewport-paper)}
+body {overflow-wrap:break-word}
+#root,.intro-gate-shell,.intro-screen,.intro-portfolio-entry,.portfolio-shell {min-height:100vh;min-height:100dvh;width:100%;min-width:0}
+.intro-gate-shell,.intro-portfolio-entry,.portfolio-shell,.portfolio-content {transform:none;filter:none}
+.intro-screen {overflow:clip;padding-bottom:var(--safe-bottom)}
+.intro-screen .intro-topbar {
+  flex-shrink:0;min-width:0;max-width:1440px;
+  padding-top:calc(20px + var(--safe-top));padding-bottom:20px;
+  padding-left:max(var(--page-gutter),var(--safe-left));padding-right:max(var(--page-gutter),var(--safe-right));
+}
+.intro-screen .intro-main,.wrap {
+  min-width:0;
+  padding-left:max(var(--page-gutter),var(--safe-left));padding-right:max(var(--page-gutter),var(--safe-right));
+}
+.portfolio-shell header {
+  position:sticky;top:0;width:100%;max-width:none;margin:0;
+  height:auto;min-height:calc(var(--header-row-height) + var(--safe-top));
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;
+  padding-top:var(--safe-top);padding-bottom:0;
+  padding-left:max(var(--page-gutter),var(--safe-left));padding-right:max(var(--page-gutter),var(--safe-right));
+}
+.portfolio-shell header .brand {min-width:0;justify-self:start;flex-shrink:1}
+.portfolio-shell header .brand-identity {white-space:normal;overflow-wrap:anywhere}
+.portfolio-shell header .header-tools {min-width:0;justify-self:end}
+.portfolio-shell section[id] {scroll-margin-top:calc(var(--header-height) + 20px)}
+.portfolio-shell :is(#home,#main) {scroll-margin-top:var(--header-height)}
+.portfolio-shell .work-toolbar {top:var(--header-height)}
+.portfolio-shell .hero.hero-live {min-height:calc(100vh - var(--header-height));min-height:calc(100dvh - var(--header-height))}
+.portfolio-shell .footer-inner {flex-wrap:wrap;gap:14px;min-width:0;padding-bottom:calc(25px + var(--safe-bottom))}
+.portfolio-shell .footer-inner>* {max-width:100%;overflow-wrap:anywhere}
+.intro-screen .intro-brand {min-width:0;flex-shrink:1}
+.intro-screen .brand-identity {white-space:normal;overflow-wrap:anywhere}
+
+/* Dialogs belong to the viewport, not a moving page-sized wrapper. */
+.dialog-backdrop {
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overflow:hidden;
+  padding-top:max(12px,var(--safe-top));padding-bottom:max(12px,var(--safe-bottom));
+  padding-left:max(12px,var(--safe-left));padding-right:max(12px,var(--safe-right));
+}
+.portfolio-shell .project-dialog {width:min(900px,100%);max-width:100%;max-height:100%;min-height:0;min-width:0;overscroll-behavior:contain}
+.project-dialog :is(.project-facts>div,.dialog-heading,.case-navigation,.project-extras) {min-width:0;overflow-wrap:anywhere}
+.project-dialog .project-facts dd {overflow-wrap:anywhere}
+.document-stage {max-height:min(60dvh,500px)}
+.document-expanded .document-stage {max-height:70dvh}
+.model-views {
+  display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px;
+}
+.model-views button {
+  min-height:44px;padding:7px 12px;border:1px solid #b2c3d8;border-radius:3px;
+  background:#f6f8fc;color:#304a6a;font:inherit;font-size:.75rem;
+}
+.model-views button:focus-visible {outline-color:#2856ed}
+@media (hover:hover) {.model-views button:hover {background:#dce7f8}}
+.project-grid>* {min-width:0}
+
+@media(max-width:1100px) {
+  .portfolio-shell header nav {display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:8px;margin:0;background:var(--surface-header);border-bottom:1px solid var(--line);padding:12px max(var(--page-gutter),var(--safe-right)) 20px max(var(--page-gutter),var(--safe-left));max-height:calc(100vh - var(--header-height));max-height:calc(100dvh - var(--header-height));overflow-y:auto;overscroll-behavior:contain}
+  .portfolio-shell header nav.open {display:flex}
+  .portfolio-shell header nav>a {min-height:44px;font-size:14px}
+  .portfolio-shell header .menu-button {display:grid!important;width:44px;height:44px}
+}
+@media(max-width:760px) {
+  :root {--header-row-height:70px}
+  .intro-screen .intro-topbar {padding-top:calc(12px + var(--safe-top));padding-bottom:12px}
+  .portfolio-shell header .header-tools {gap:4px}
+}
+@media(max-width:600px) {
+  .portfolio-shell header {gap:10px}
+  .portfolio-shell header .menu-button {width:44px;min-width:44px;height:44px;min-height:44px}
+  .portfolio-shell header .header-tools {gap:2px}
+  .portfolio-shell header .brand {font-size:14px;line-height:1.4}
+  .portfolio-shell header .brand-mark {width:23px;height:23px}
+  .portfolio-shell header .brand-portfolio {display:block}
+  .portfolio-shell :is(.section-heading,.contact-bottom,.resume-inner) {min-width:0}
+  .portfolio-shell .resume-inner {flex-wrap:wrap}
+}
+@media(max-height:500px) and (min-width:761px) {
+  .intro-screen .intro-main {padding-top:32px;padding-bottom:40px}
+  .intro-screen .intro-personal-grid {align-items:center}
+  .intro-screen .intro-portrait {width:min(100%,230px);margin-left:auto}
+  .portfolio-shell .hero-live .hero-inner {padding-top:36px;padding-bottom:86px}
+}
+@media(hover:none) and (pointer:coarse) {
+  .portfolio-shell :is(input,select,textarea) {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .intro-portfolio-entry,.intro-screen {animation:none;transition:none;transform:none!important;filter:none!important}
+}
