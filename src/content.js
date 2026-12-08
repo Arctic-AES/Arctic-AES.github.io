@@ -134,6 +134,29 @@ export const initialContent = {
       tags: ['Formula SAE', 'Ansys Fluent', 'Internal flow']
     },
     {
+      id: 'g27-nosecone',
+      title: 'G27 Nosecone Aerodynamics',
+      disciplines: ['Aerodynamics', 'CFD'],
+      summary: 'I’m establishing an aerodynamic baseline for the G27 nosecone with UGA Motorsports’ Formula SAE team. The baseline will give us a reference for comparing future shape changes.',
+      startDate: '2026-11',
+      ongoing: true,
+      workInProgress: true,
+      contribution: 'Nosecone baseline CFD and aerodynamic analysis',
+      tools: 'Ansys Fluent',
+      tags: ['Formula SAE', 'Ansys Fluent']
+    },
+    {
+      id: 'rafiki-liquid-rocket-engine',
+      title: 'Rafiki Liquid Rocket Engine',
+      disciplines: ['Propulsion', 'CFD'],
+      summary: 'I’m working on injector and nozzle CFD for Rafiki, the liquid bipropellant engine for UGA IREC’s Church rocket.',
+      ongoing: true,
+      workInProgress: true,
+      contribution: 'Injector and nozzle CFD',
+      tools: 'Ansys Fluent',
+      tags: ['UGA IREC', 'Ansys Fluent']
+    },
+    {
       id: 'cubesat-4u',
       title: '4U CubeSat Chassis Design',
       disciplines: ['Structures'],

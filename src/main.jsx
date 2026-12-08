@@ -114,6 +114,7 @@ const press = { whileTap: { scale: .96 }, transition: { duration: .15, ease: 'ea
 
 function ProjectPeriod({ project }) {
   const { start, end, ongoing, legacy } = projectPeriod(project);
+  if (project.workInProgress && !start) return null;
   return <span className="project-period"><CalendarDays size={13} aria-hidden="true"/><span>{legacy || <>From {start ? <time dateTime={start.dateTime}>{start.label}</time> : '[Start date]'} to {ongoing ? 'Present' : end ? <time dateTime={end.dateTime}>{end.label}</time> : '[End date]'}</>}</span></span>;
 }
 
@@ -136,13 +137,13 @@ function DisciplineTags({ project }) {
 }
 function ProjectConnection({ project }) {
   const parent = projectParent(project,content.projects);
-  return <span className={`project-connection ${parent?'is-subproject':''}`}>{parent ? <CornerDownRight size={13}/> : <Layers size={13}/>}<span>{parent ? <>Subproject · Part of {parent.title || `[${primaryDiscipline(parent)} project]`}</> : childrenOf(project,content.projects).length ? 'Main project · Has subprojects' : 'Main project'}</span></span>;
+  return <span className={`project-connection ${parent?'is-subproject':''}`}>{parent ? <CornerDownRight size={13}/> : <Layers size={13}/>}<span>{parent ? <>Subproject · Part of {parent.title || `[${primaryDiscipline(parent)} project]`}</> : childrenOf(project,content.projects).length ? 'Main project · Has subprojects' : 'Main project'}{project.workInProgress && ' · Work in progress'}</span></span>;
 }
 function ProjectCard({ project: p, onOpen, layout = 'grid' }) {
   const lighting=usePointerLight();
   const parent=projectParent(p,content.projects);
-  return <motion.button {...lighting} whileHover={{y:-3}} whileTap={{scale:.96}} initial={{opacity:0}} animate={{opacity:1}} transition={{type:'spring',stiffness:330,damping:32,opacity:{duration:.15}}} className={`project-card ${parent?'subproject-card':''}`} data-project-id={p.id} onClick={()=>onOpen(p)} aria-label={`Open ${p.title || 'project slot '+p.id}: ${projectDisciplines(p).join(', ')}`}>
-    <div className="card-image" data-image-fit={p.imageFit==='contain'?'contain':undefined}><span className="card-sheen" aria-hidden="true"/><ProjectCover project={p} layout={layout}><ProjectArt discipline={primaryDiscipline(p)}/></ProjectCover><span className="project-open"><ArrowUpRight size={20}/></span><span className="project-action">View process <ArrowUpRight size={16}/></span></div>
+  return <motion.button {...lighting} whileHover={{y:-3}} whileTap={{scale:.96}} initial={{opacity:0}} animate={{opacity:1}} transition={{type:'spring',stiffness:330,damping:32,opacity:{duration:.15}}} className={`project-card ${parent?'subproject-card':''}`} data-project-id={p.id} onClick={()=>onOpen(p)} aria-label={`Open ${p.title || 'project slot '+p.id}: ${projectDisciplines(p).join(', ')}${p.workInProgress ? ', work in progress' : ''}`}>
+    <div className="card-image" data-image-fit={p.imageFit==='contain'?'contain':undefined}><span className="card-sheen" aria-hidden="true"/><ProjectCover project={p} layout={layout}><ProjectArt discipline={primaryDiscipline(p)} showPlaceholder={!p.workInProgress}/></ProjectCover><span className="project-open"><ArrowUpRight size={20}/></span><span className="project-action">View process <ArrowUpRight size={16}/></span></div>
     <div className="card-caption category-surface" style={categoryStyle(projectDisciplines(p))}><div><DisciplineTags project={p}/><h3>{p.title||`[${primaryDiscipline(p)} project]`}</h3><ProjectPeriod project={p}/><ProjectConnection project={p}/><p>{p.summary||'[Project objective and your contribution.]'}</p></div></div>
   </motion.button>;
 }
@@ -160,8 +161,8 @@ function FeaturedProject({ project, onOpen }) {
   return <motion.div {...lighting} className="featured-composition" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{duration:.85,delay:.15,ease:[.22,1,.36,1]}}>{project ? <motion.button {...press} className="featured-project" onClick={()=>onOpen(project)} aria-label={`Open most recent project: ${project.title}`}>{visual}</motion.button> : <a className="featured-project" href="#work" aria-label="Explore project placeholders">{visual}</a>}</motion.div>;
 }
 
-function ProjectArt({ small = false, discipline }) {
-  return <div className={`project-art ${small ? 'small' : ''} art-${(discipline || '').toLowerCase()}`} aria-hidden="true"><span className="art-orbit"/><div className="art-symbol"><DisciplineIcon discipline={discipline} size={44} strokeWidth={1}/></div><span className="art-placeholder">[{discipline || 'Project'} image]</span></div>;
+function ProjectArt({ small = false, discipline, showPlaceholder = true }) {
+  return <div className={`project-art ${small ? 'small' : ''} art-${(discipline || '').toLowerCase()}`} aria-hidden="true"><span className="art-orbit"/><div className="art-symbol"><DisciplineIcon discipline={discipline} size={44} strokeWidth={1}/></div>{showPlaceholder && <span className="art-placeholder">[{discipline || 'Project'} image]</span>}</div>;
 }
 
 function ProjectDialog({ project, close, onOpen, returnFocus, projects }) {
@@ -189,7 +190,8 @@ function ProjectDialog({ project, close, onOpen, returnFocus, projects }) {
   useEffect(()=>{setStep(0);setVisual(project.modelUrl?'model':'image');if(ref.current){ref.current.scrollTop=0;ref.current.focus({preventScroll:true});}},[project.id]);
   const current=steps[step];
   const images=projectImages(project);
-  const canShowModel=Boolean(project.modelUrl) || images.length===0;
+  const canShowModel=Boolean(project.modelUrl) || (!project.workInProgress && images.length===0);
+  const hasProcess = !project.workInProgress || steps.some(([key]) => project[key] || (key === 'results' && project.resultMetrics?.length));
   const documents=projectDocuments(project);
   const selectedDocument=documents.find(entry=>visual===`document:${entry.id}`);
   const links = [
@@ -200,7 +202,7 @@ function ProjectDialog({ project, close, onOpen, returnFocus, projects }) {
     <motion.section ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="project-dialog" initial={{y:26,scale:.975,opacity:0}} animate={{y:0,scale:1,opacity:1}} exit={{y:16,scale:.985,opacity:0}} transition={{type:'spring',stiffness:320,damping:32}} onClick={e=>e.stopPropagation()} onKeyDown={event=>{if(event.target!==event.currentTarget||event.ctrlKey||event.metaKey||event.altKey)return;const neighbors=neighboringProjects(projects,project.id);if(event.key==='ArrowLeft'&&neighbors.previous){event.preventDefault();onOpen(neighbors.previous);}else if(event.key==='ArrowRight'&&neighbors.next){event.preventDefault();onOpen(neighbors.next);}}}>
       <div className="dialog-top"><span className="dialog-discipline"><DisciplineIcon discipline={primaryDiscipline(project)} size={17} strokeWidth={1.4}/>{projectDisciplines(project).join(' · ')}</span><button className="icon-button" onClick={close} aria-label="Close project"><X size={22}/></button></div>
       <ProjectNavigation key={project.id} project={project} projects={projects} onOpen={onOpen}/>
-      <div className="dialog-heading category-surface" style={categoryStyle(projectDisciplines(project))}><ProjectConnection project={project}/><h2 id="project-dialog-title">{project.title || `[${primaryDiscipline(project)} project]`}</h2><p>{project.summary || '[Project objective, scope, and a concise summary of your contribution.]'}</p><dl className="project-facts"><div><dt>MY CONTRIBUTION</dt><dd>{project.contribution || '[Your role and responsibilities]'}</dd></div><div><dt>TOOLS & METHODS</dt><dd>{project.tools || (projectDisciplines(project).includes('Software')?'[Languages, frameworks, algorithms, or tests]':'[Software, calculations, or testing methods]')}</dd></div><div><dt>TIMEFRAME</dt><dd><ProjectPeriod project={project}/></dd></div></dl>{links.length > 0 && (
+      <div className="dialog-heading category-surface" style={categoryStyle(projectDisciplines(project))}><ProjectConnection project={project}/><h2 id="project-dialog-title">{project.title || `[${primaryDiscipline(project)} project]`}</h2><p>{project.summary || '[Project objective, scope, and a concise summary of your contribution.]'}</p><dl className="project-facts"><div><dt>MY CONTRIBUTION</dt><dd>{project.contribution || '[Your role and responsibilities]'}</dd></div><div><dt>TOOLS & METHODS</dt><dd>{project.tools || (projectDisciplines(project).includes('Software')?'[Languages, frameworks, algorithms, or tests]':'[Software, calculations, or testing methods]')}</dd></div>{(!project.workInProgress || project.startDate) && <div><dt>TIMEFRAME</dt><dd><ProjectPeriod project={project}/></dd></div>}</dl>{links.length > 0 && (
         <div className="project-links">
           {links.map(link => (
             <a key={link.url} className="button outline project-publication" href={link.url} target="_blank" rel="noreferrer">
@@ -217,7 +219,8 @@ function ProjectDialog({ project, close, onOpen, returnFocus, projects }) {
           {documents.map(entry=><button key={entry.id} aria-pressed={visual===`document:${entry.id}`} onClick={()=>setVisual(`document:${entry.id}`)}><FileText size={14} aria-hidden="true"/>{entry.title}</button>)}
         </div>
       )}
-      {canShowModel && visual==='model' ? <Suspense fallback={<div className="model-loading">Loading viewer…</div>}><ModelViewer modelUrl={project.modelUrl} modelFormat={project.modelFormat} modelPreviewUrl={project.modelPreviewUrl} title={project.title}/></Suspense> : selectedDocument ? <ProjectDocumentViewer key={`${project.id}:${selectedDocument.id}`} document={selectedDocument}/> : images.length ? <ProjectGallery key={project.id} project={project}/> : <ProjectArt discipline={primaryDiscipline(project)} small/>}
+      {canShowModel && visual==='model' ? <Suspense fallback={<div className="model-loading">Loading viewer…</div>}><ModelViewer modelUrl={project.modelUrl} modelFormat={project.modelFormat} modelPreviewUrl={project.modelPreviewUrl} title={project.title}/></Suspense> : selectedDocument ? <ProjectDocumentViewer key={`${project.id}:${selectedDocument.id}`} document={selectedDocument}/> : images.length ? <ProjectGallery key={project.id} project={project}/> : !project.workInProgress && <ProjectArt discipline={primaryDiscipline(project)} small/>}
+      {hasProcess && <>
       <div className="process-tabs" role="tablist" aria-label="Engineering process">{steps.map(([key,num,label],i)=><button key={key} role="tab" id={`tab-${key}`} aria-controls="process-panel" aria-selected={step===i} tabIndex={step===i?0:-1} onKeyDown={e=>{let next=i;if(e.key==='ArrowRight')next=(i+1)%steps.length;else if(e.key==='ArrowLeft')next=(i+steps.length-1)%steps.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=steps.length-1;else return;e.preventDefault();setStep(next);e.currentTarget.parentElement.querySelectorAll('button')[next].focus();}} onClick={()=>setStep(i)}><span className="mono">{num}</span>{label.replace('The ','')}</button>)}</div>
       <div id="process-panel" role="tabpanel" aria-labelledby={`tab-${current[0]}`} className="process-panel">
         <div key={step}>
@@ -235,6 +238,7 @@ function ProjectDialog({ project, close, onOpen, returnFocus, projects }) {
         </div>
         <div className="process-controls"><span className="mono">{current[1]} / 05</span><button className="text-button" onClick={()=>setStep((step+1)%steps.length)}>{step===4?'Back to start':'Next chapter'} <ArrowRight size={17}/></button></div>
       </div>
+      </>}
       <Suspense fallback={<div className="extras-loading">Loading project details…</div>}><ProjectExtras project={project}/></Suspense>
       <ConnectedProjects project={project} onOpen={onOpen}/>
     </motion.section>

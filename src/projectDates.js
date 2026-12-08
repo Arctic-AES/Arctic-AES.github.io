@@ -23,5 +23,6 @@ export function projectPeriod(project) {
   // An end earlier than the start stays an empty end field, rather than a false range.
   const end = !ongoing && rawEnd && (!start || rawEnd.endKey >= start.sortKey) ? rawEnd : null;
   const hasRange = Boolean(project.startDate?.trim() || project.endDate?.trim() || ongoing);
-  return { start, end, ongoing, legacy: hasRange ? '' : project.timeframe?.trim() || project.year?.trim() || '' };
+  const legacy = project.workInProgress && ongoing && !start ? 'Work in progress' : hasRange ? '' : project.timeframe?.trim() || project.year?.trim() || '';
+  return { start, end, ongoing, legacy };
 }
