@@ -150,6 +150,7 @@ export const initialContent = {
       title: 'Rafiki Liquid Rocket Engine',
       disciplines: ['Propulsion', 'CFD'],
       summary: 'I’m working on injector and nozzle CFD for Rafiki, the liquid bipropellant engine for UGA IREC’s Church rocket.',
+      startDate: '2026-11',
       ongoing: true,
       workInProgress: true,
       contribution: 'Injector and nozzle CFD',
