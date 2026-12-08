@@ -137,7 +137,7 @@ export const initialContent = {
       id: 'g27-nosecone',
       title: 'G27 Nosecone Aerodynamics',
       disciplines: ['Aerodynamics', 'CFD'],
-      summary: 'I’m establishing an aerodynamic baseline for the G27 nosecone with UGA Motorsports’ Formula SAE team. The baseline will give us a reference for comparing future shape changes.',
+      summary: 'I ran a 17.7-million-cell Ansys Fluent simulation of the G27 Formula SAE nosecone at 20 m/s. I then used separate drag and lift adjoint studies to map where shape changes would matter most. Those maps guide the redesign around the existing chassis and packaging constraints.',
       startDate: '2026-11',
       ongoing: true,
       workInProgress: true,
