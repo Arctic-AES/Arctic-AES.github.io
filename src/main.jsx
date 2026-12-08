@@ -249,7 +249,7 @@ function App() {
   const returnToLanding = useLandingPage();
   const [filter,setFilter]=useState('All work');
   const [scope,setScope]=useState('all');
-  const [sort,setSort]=useState('groups');
+  const [sort,setSort]=useState('newest');
   const [query,setQuery]=useState('');
   const [workView,setWorkView]=useState(()=>{try{return localStorage.getItem('portfolio-work-view')==='list'?'list':'grid';}catch{return 'grid';}});
   const {selected,openProject,closeProject,returnFocusRef:projectTrigger,linkError,clearLinkError}=useProjectNavigation(content.projects);
