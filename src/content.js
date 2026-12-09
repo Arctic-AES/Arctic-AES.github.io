@@ -18,7 +18,7 @@ export const initialContent = {
   currentWork: 'I work on chassis and aerodynamics for the UGA Motorsports Formula SAE IC team. I’m also working on IREC with AIAA at UGA.',
   skills: ['SolidWorks', 'Autodesk Inventor', 'Ansys Fluent', 'Ansys Mechanical', 'Python', 'MATLAB / Simulink'],
   location: '', portrait: '/images/ashira-sahunalu-portrait.jpg',
-  landingPhotos: [], resumeUrl: '', email: 'ash1ra@icloud.com', schoolEmail: 'as76896@uga.edu', linkedinUrl: 'https://www.linkedin.com/in/ashira-sahunalu/', githubUrl: '',
+  landingPhotos: [], resumeUrl: '/ashira-sahunalu-resume.pdf', email: 'ash1ra@icloud.com', schoolEmail: 'as76896@uga.edu', linkedinUrl: 'https://www.linkedin.com/in/ashira-sahunalu/', githubUrl: '',
   // date: YYYY-MM-DD (or YYYY-MM / YYYY); hero selects the newest titled project.
   // If dates are empty, array order is used. Unfilled project fields stay blank.
   // Project span: startDate/endDate accept YYYY-MM-DD, YYYY-MM, or YYYY.
