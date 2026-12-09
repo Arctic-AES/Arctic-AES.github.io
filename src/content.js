@@ -474,6 +474,7 @@ export const initialContent = {
       { id: 'ic-chassis-aerodynamics', title: 'Chassis & Aerodynamics Engineer, Formula SAE Internal Combustion (FSAE IC)', startDate: '2025-08', endDate: '', ongoing: true, description: '' }
     ] },
     { id: 'aiaa-uga', organization: 'AIAA at UGA', organizationUrl: '', logo: '', roles: [
+      { id: 'irec-propulsion-engineer', title: 'Propulsion Engineer, International Rocket Engineering Competition (IREC)', startDate: '2026-08', endDate: '', ongoing: true, description: '' },
       { id: 'beginner-rocketry', title: 'Beginner Rocketry Member', startDate: '2026-02', endDate: '2026-05', ongoing: false, description: '' }
     ] },
     { id: 'org-01', organization: '', organizationUrl: '', logo: '', roles: [
