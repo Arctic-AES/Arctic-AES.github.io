@@ -137,7 +137,7 @@ export const initialContent = {
       id: 'g27-nosecone',
       title: 'G27 Nosecone Aerodynamics',
       disciplines: ['Aerodynamics', 'CFD'],
-      summary: 'I simulated airflow around the G27 Formula SAE nosecone at 20 m/s in Ansys Fluent. The results help me choose where to reshape it to reduce drag and tune downforce while preserving its fit on the car.',
+      summary: 'I simulated airflow around the G26 Formula SAE nosecone at 20 m/s in Ansys Fluent, then used those results to guide my analysis of the G27 nosecone. The goal is to reduce drag and tune downforce while keeping the nosecone compatible with the chassis.',
       startDate: '2026-11',
       ongoing: true,
       workInProgress: true,
