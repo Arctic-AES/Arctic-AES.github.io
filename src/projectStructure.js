@@ -1,4 +1,4 @@
-import { projectDate, projectPeriod } from './projectDates.js';
+import { compareDatedEntries, projectDateKeys } from './projectOrder.js';
 
 // Multiple categories are canonical; a legacy single category still works.
 export function projectDisciplines(project) {
@@ -42,11 +42,6 @@ export function childrenOf(project, projects) {
   return projects.filter(candidate => projectParent(candidate, projects) === project);
 }
 
-function dateKey(project) {
-  const period = projectPeriod(project);
-  return projectDate(project.date)?.sortKey || period.end?.endKey || period.start?.sortKey || projectDate(project.year)?.sortKey || '';
-}
-
 export function selectProjects(projects, { discipline = 'All work', scope = 'all', sort = 'groups', tag = '' } = {}) {
   const matches = project => {
     const subproject = Boolean(projectParent(project, projects));
@@ -57,14 +52,9 @@ export function selectProjects(projects, { discipline = 'All work', scope = 'all
   };
 
   if (sort === 'newest' || sort === 'oldest') {
-    return projects.map((project, index) => ({ project, index, key: dateKey(project) }))
-      .filter(({ project }) => matches(project))
-      .sort((a, b) => {
-        // Empty dates remain last in either direction; equal dates keep editorial order.
-        if (!a.key || !b.key) return a.key ? -1 : b.key ? 1 : a.index - b.index;
-        const difference = a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
-        return (sort === 'newest' ? -difference : difference) || a.index - b.index;
-      })
+    return projects.filter(matches)
+      .map(project => ({ project, ...projectDateKeys(project) }))
+      .sort((a, b) => compareDatedEntries(a, b, sort === 'oldest'))
       .map(({ project }) => project);
   }
 

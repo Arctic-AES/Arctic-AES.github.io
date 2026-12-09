@@ -1,4 +1,5 @@
 import { projectDate, projectPeriod } from './projectDates.js';
+import { compareDatedEntries, projectDateKeys } from './projectOrder.js';
 import { primaryDiscipline, projectDisciplines, projectParent } from './projectStructure.js';
 
 const text = value => typeof value === 'string' ? value.trim() : '';
@@ -19,7 +20,7 @@ export function buildJourney(projects = [], milestones = []) {
       parentTitle: parent ? text(parent.title) || `[${primaryDiscipline(parent)} project]` : '',
       title: text(project.title) || `[${primaryDiscipline(project)} project]`,
       dateLabel: period.legacy || `From ${start} to ${end}`,
-      sortKey: projectDate(project.date)?.sortKey || period.end?.endKey || period.start?.sortKey || projectDate(project.year)?.sortKey || '',
+      ...projectDateKeys(project, period),
       description: text(project.summary),
       source: project
     };
@@ -39,15 +40,7 @@ export function buildJourney(projects = [], milestones = []) {
       source: milestone
     };
   });
-  const items = [...projectItems, ...milestoneItems]
-    .map((item, index) => ({ item, index }))
-    .sort((a, b) => {
-      if (!a.item.sortKey || !b.item.sortKey) {
-        return a.item.sortKey ? -1 : b.item.sortKey ? 1 : a.index - b.index;
-      }
-      return (a.item.sortKey > b.item.sortKey ? -1 : a.item.sortKey < b.item.sortKey ? 1 : 0) || a.index - b.index;
-    })
-    .map(({ item }) => item);
+  const items = [...projectItems, ...milestoneItems].sort(compareDatedEntries);
 
   const links = [];
   for (const project of projects) {

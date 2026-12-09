@@ -4,6 +4,8 @@ import { projectDate, projectPeriod } from '../src/projectDates.js';
 import { latestProject } from '../src/projectOrder.js';
 import { projectDisciplines, primaryDiscipline, projectParent, childrenOf, selectProjects, groupProjectFolders } from '../src/projectStructure.js';
 import { initialContent } from '../src/content.js';
+import { buildJourney } from '../src/journeyData.js';
+import { createConnectionState } from '../src/connectionPhysics.js';
 
 const ids = projects => projects.map(project => project.id);
 
@@ -42,6 +44,21 @@ test('featured work honors an explicit date and ignores blank template slots', (
   assert.equal(latestProject([{ title: '  ', date: '9999' }, recent]), recent);
   const blankSlots = [{ id: 'blank', title: '', summary: '', date: '9999', startDate: '', endDate: '' }];
   assert.equal(latestProject(blankSlots), null);
+});
+
+test('a later start breaks same-date ties in the work list, featured project and journey', () => {
+  const intake = { id: 'intake', title: 'Intake', date: '2026-11', startDate: '2026-10' };
+  const nosecone = { id: 'nosecone', title: 'Nosecone', startDate: '2026-11' };
+  const engine = { id: 'engine', title: 'Engine', startDate: '2026-11' };
+  const projects = [intake, nosecone, engine];
+  assert.deepEqual(ids(selectProjects(projects, { sort: 'newest' })), ['nosecone', 'engine', 'intake']);
+  assert.deepEqual(ids(selectProjects(projects, { sort: 'oldest' })), ['intake', 'nosecone', 'engine']);
+  assert.equal(latestProject(projects), nosecone);
+  const { items, links } = buildJourney(projects);
+  const expected = ['project:nosecone', 'project:engine', 'project:intake'];
+  assert.deepEqual(ids(items), expected);
+  const intakeFirst = [items[2], items[0], items[1]];
+  assert.deepEqual(ids(createConnectionState(intakeFirst, links).nodes), expected);
 });
 
 test('group order places a parent before descendants even when source cards are interleaved', () => {

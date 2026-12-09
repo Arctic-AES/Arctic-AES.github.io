@@ -1,11 +1,10 @@
+import { compareDatedEntries } from './projectOrder.js';
+
 export const NODE_WIDTH = 220;
 export const NODE_HEIGHT = 156;
 
 export function newestConnectionItems(items) {
-  return items.map((item, index) => ({ item, index })).sort((a, b) => {
-    if (!a.item.sortKey || !b.item.sortKey) return a.item.sortKey ? -1 : b.item.sortKey ? 1 : a.index - b.index;
-    return (a.item.sortKey > b.item.sortKey ? -1 : a.item.sortKey < b.item.sortKey ? 1 : 0) || a.index - b.index;
-  }).map(entry => entry.item);
+  return [...items].sort(compareDatedEntries);
 }
 
 export function createConnectionState(items, links) {

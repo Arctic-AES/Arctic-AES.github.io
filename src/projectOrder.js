@@ -1,12 +1,23 @@
 import { projectDate, projectPeriod } from './projectDates.js';
 
-// Titled projects are real entries; blank template slots never become featured work.
-// Explicit feature date wins; otherwise use the valid project span, then legacy year.
+// An explicit project date wins, followed by the valid span and legacy year.
+export function projectDateKeys(project, period = projectPeriod(project)) {
+  const startSortKey = period.start?.sortKey || '';
+  const sortKey = projectDate(project.date)?.sortKey || period.end?.endKey || startSortKey || projectDate(project.year)?.sortKey || '';
+  return { sortKey, startSortKey };
+}
+
+export function compareDatedEntries(a, b, oldestFirst = false) {
+  // Undated entries stay last. A later start breaks ties on the displayed date.
+  if (!a.sortKey || !b.sortKey) return a.sortKey ? -1 : b.sortKey ? 1 : 0;
+  const difference = a.sortKey.localeCompare(b.sortKey)
+    || (a.startSortKey || '').localeCompare(b.startSortKey || '');
+  return oldestFirst ? difference : -difference;
+}
+
 export function latestProject(projects) {
-  const key = project => {
-    const period = projectPeriod(project);
-    return projectDate(project.date)?.sortKey || period.end?.endKey || period.start?.sortKey || projectDate(project.year)?.sortKey || '';
-  };
-  return projects.filter(project => project.title?.trim()).reduce((latest, project) =>
-    !latest || key(project) > key(latest) ? project : latest, null);
+  const dated = projects.filter(project => project.title?.trim())
+    .map(project => ({ project, ...projectDateKeys(project) }));
+  return dated.reduce((latest, entry) =>
+    !latest || compareDatedEntries(entry, latest) < 0 ? entry : latest, null)?.project ?? null;
 }
